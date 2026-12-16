@@ -1,0 +1,31 @@
+{
+  "name": "uappa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "npm run build -w @uappa/contracts && concurrently -k \"npm run dev -w @uappa/api\" \"npm run dev -w @uappa/web\"",
+    "build": "npm run build -w @uappa/contracts && npm run build -w @uappa/api && npm run build -w @uappa/web",
+    "test": "npm run build -w @uappa/contracts && npm run test -w @uappa/api",
+    "typecheck": "npm run build -w @uappa/contracts && npm run typecheck --workspaces --if-present",
+    "test:e2e": "npm run build -w @uappa/contracts && playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "start": "npm run build && npm run start -w @uappa/api",
+    "db:export": "npm run export -w @uappa/api"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  }
+}
